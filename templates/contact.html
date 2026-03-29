@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="row fade-in-up mt-4">
+    <div class="col-lg-6 mb-5 pe-lg-5">
+        <p class="text-uppercase mb-2" style="font-size: 0.85rem; letter-spacing: 2px; color: var(--gold); font-weight: 600;">Our Philosophy</p>
+        <h1 class="display-5 fw-bold mb-4" style="color: var(--onyx);">Redefining Luxury Travel.</h1>
+        <p class="fs-5 text-muted mb-4" style="line-height: 1.8;">Luxe Rentals was founded on a simple principle: extraordinary destinations require extraordinary accommodations.</p>
+        <p class="text-muted mb-5" style="line-height: 1.8;">We hand-select every estate, villa, and cabin in our portfolio, ensuring they meet the highest standards of architectural beauty, modern amenities, and absolute privacy.</p>
+
+        <div class="d-flex align-items-center mb-4 pb-4 border-bottom border-light">
+            <div class="bg-light rounded-circle p-3 me-4 d-flex align-items-center justify-content-center" style="width: 60px; height: 60px;"><span style="font-size: 1.5rem;">📍</span></div>
+            <div><h6 class="fw-bold mb-1 text-uppercase" style="letter-spacing: 1px;">Global Headquarters</h6><p class="text-muted mb-0">123 Luxury Lane, Beverly Hills, CA 90210</p></div>
+        </div>
+        
+        <div class="d-flex align-items-center mb-4">
+            <div class="bg-light rounded-circle p-3 me-4 d-flex align-items-center justify-content-center" style="width: 60px; height: 60px;"><span style="font-size: 1.5rem;">📞</span></div>
+            <div><h6 class="fw-bold mb-1 text-uppercase" style="letter-spacing: 1px;">24/7 Concierge</h6><p class="text-muted mb-0">+1 (800) 555-LUXE</p></div>
+        </div>
+    </div>
+
+    <div class="col-lg-6">
+        <div class="luxe-card p-4 p-md-5">
+            <h3 class="fw-bold mb-4">Send an Inquiry</h3>
+            {% with messages = get_flashed_messages() %}
+              {% if messages %}<div class="alert alert-success p-3 text-center fw-bold rounded-3 shadow-sm mb-4" style="background-color: #f0fdf4; color: #166534;">{{ messages[0] }}</div>{% endif %}
+            {% endwith %}
+            <form method="post">
+                <div class="row mb-4">
+                    <div class="col-md-6 mb-4 mb-md-0"><label class="form-label">First Name</label><input type="text" class="form-control" name="first_name" required></div>
+                    <div class="col-md-6"><label class="form-label">Last Name</label><input type="text" class="form-control" name="last_name" required></div>
+                </div>
+                <div class="mb-4"><label class="form-label">Email Address</label><input type="email" class="form-control" name="email" required></div>
+                <div class="mb-4"><label class="form-label">Subject</label>
+                    <select class="form-control" name="subject">
+                        <option>General Inquiry</option><option>Partnership & Listing</option><option>Special Event Request</option>
+                    </select>
+                </div>
+                <div class="mb-5"><label class="form-label">Message</label><textarea class="form-control" name="message" rows="5" placeholder="How can our concierge assist you today?" required></textarea></div>
+                <button type="submit" class="btn-gold w-100 py-3">Send Message</button>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

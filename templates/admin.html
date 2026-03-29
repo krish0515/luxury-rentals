@@ -1,0 +1,109 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<style>
+    body {
+        /* This applies the image to the entire screen with a dark overlay, and locks it in place (fixed) */
+        background: linear-gradient(rgba(15, 23, 42, 0.85), rgba(15, 23, 42, 0.95)), 
+                    url('https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80') no-repeat center center fixed !important;
+        background-size: cover !important;
+    }
+    /* Make the text outside the cards white so it's readable against the dark background */
+    .admin-header-text { color: #f8fafc !important; }
+</style>
+
+<div class="row mt-4 fade-in-up">
+    
+    <div class="col-12 mb-5 d-flex justify-content-between align-items-end">
+        <div>
+            <h1 class="fw-bold admin-header-text mb-1 display-5" style="letter-spacing: 1px;">Command Center</h1>
+            <p class="mb-0 fs-5" style="color: var(--gold); font-family: 'Playfair Display', serif; font-style: italic;">Manage your exclusive portfolio and guest folios.</p>
+        </div>
+        <div class="d-none d-md-block text-end">
+            <span class="d-block admin-header-text opacity-75 small text-uppercase" style="letter-spacing: 2px;">System Status</span>
+            <span class="text-success fw-bold">⬤ Online & Secure</span>
+        </div>
+    </div>
+
+    <div class="col-12">
+        {% with messages = get_flashed_messages() %}
+          {% if messages %}<div class="alert alert-success p-3 mb-4 fw-bold rounded-3 shadow-sm border-0" style="background-color: #f0fdf4; color: #166534;">✓ {{ messages[0] }}</div>{% endif %}
+        {% endwith %}
+
+        <div class="luxe-card p-4 p-md-5 mb-5 shadow-lg">
+            <div class="d-flex justify-content-between align-items-center mb-4 border-bottom pb-3">
+                <h3 class="fw-bold mb-0">Active Folios</h3><span class="badge rounded-pill px-3 py-2" style="background-color: #e0f2fe; color: #0369a1;">{{ bookings|length }} Reservations</span>
+            </div>
+            <div class="table-responsive">
+                <table class="table table-hover align-middle">
+                    <thead class="text-uppercase small" style="letter-spacing: 1px; color: #94a3b8;">
+                        <tr><th class="border-0 font-weight-normal">Ref</th><th class="border-0">Guest</th><th class="border-0">Estate</th><th class="border-0">Itinerary</th><th class="border-0 text-end">Total Revenue</th><th class="border-0 text-center">Action</th></tr>
+                    </thead>
+                    <tbody class="border-top-0">
+                        {% for b in bookings %}
+                        <tr>
+                            <td class="text-muted small">#{{ b['id'] }}</td><td class="fw-bold" style="color: var(--onyx);">{{ b['guest_name'] }}</td><td>{{ b['title'] }}</td><td class="small text-muted">{{ b['check_in_date'] }} <br>to {{ b['check_out_date'] }}</td><td class="text-end fw-bold" style="color: var(--gold); font-family: 'Playfair Display'; font-size: 1.1rem;">${{ '{:,.2f}'.format(b['total_price']) }}</td>
+                            <td class="text-center"><form action="{{ url_for('delete_booking', id=b['id']) }}" method="POST" onsubmit="return confirm('Cancel this reservation?');"><button type="submit" class="btn btn-sm btn-light text-danger border rounded-pill px-3">Revoke</button></form></td>
+                        </tr>
+                        {% else %}
+                        <tr><td colspan="6" class="text-center text-muted py-5">No active reservations.</td></tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="luxe-card p-4 p-md-5 mb-5 shadow-lg">
+            <div class="d-flex justify-content-between align-items-center mb-4 border-bottom pb-3">
+                <h3 class="fw-bold mb-0">Portfolio Assets</h3><span class="badge rounded-pill px-3 py-2" style="background-color: #f1f5f9; color: #475569;">{{ properties|length }} Estates</span>
+            </div>
+            <div class="table-responsive">
+                <table class="table table-hover align-middle">
+                    <thead class="text-uppercase small" style="letter-spacing: 1px; color: #94a3b8;">
+                        <tr><th class="border-0">Ref</th><th class="border-0">Estate</th><th class="border-0">Region</th><th class="border-0">Rate/Nt</th><th class="border-0 text-end">Action</th></tr>
+                    </thead>
+                    <tbody class="border-top-0">
+                        {% for p in properties %}
+                        <tr>
+                            <td class="text-muted small">#{{ p['id'] }}</td><td class="fw-bold" style="color: var(--onyx);">{{ p['title'] }}</td><td class="text-muted">📍 {{ p['location'] }}</td><td class="fw-bold" style="color: var(--gold); font-family: 'Playfair Display'; font-size: 1.1rem;">${{ p['price_per_night'] }}</td>
+                            <td class="text-end"><form action="{{ url_for('delete_property', id=p['id']) }}" method="POST" onsubmit="return confirm('WARNING: Delisting removes all reservations. Proceed?');"><button type="submit" class="btn btn-sm btn-danger rounded-pill px-3 shadow-sm">Delist Estate</button></form></td>
+                        </tr>
+                        {% else %}
+                        <tr><td colspan="5" class="text-center text-muted py-5">Portfolio is empty.</td></tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="luxe-card p-4 p-md-5 mb-5 shadow-lg">
+            <div class="d-flex justify-content-between align-items-center mb-4 border-bottom pb-3">
+                <h3 class="fw-bold mb-0">Concierge Inbox</h3>
+                <span class="badge rounded-pill px-3 py-2" style="background-color: #fef3c7; color: #b45309;">{{ inquiries|length }} Unread Messages</span>
+            </div>
+            
+            {% for msg in inquiries %}
+                <div class="p-4 border rounded-3 mb-3 bg-white shadow-sm position-relative">
+                    <div class="d-flex justify-content-between align-items-start mb-2">
+                        <div>
+                            <h5 class="fw-bold mb-1" style="color: var(--onyx);">{{ msg['subject'] }}</h5>
+                            <p class="text-muted small mb-0 text-uppercase" style="letter-spacing: 1px;">From: {{ msg['first_name'] }} {{ msg['last_name'] }} ({{ msg['email'] }})</p>
+                        </div>
+                        <form action="{{ url_for('delete_inquiry', id=msg['id']) }}" method="POST">
+                            <button type="submit" class="btn btn-sm btn-outline-secondary rounded-circle" title="Mark as resolved" style="width: 32px; height: 32px; padding: 0;">✓</button>
+                        </form>
+                    </div>
+                    <hr class="text-muted my-3">
+                    <p class="mb-0" style="color: #475569; line-height: 1.6;">{{ msg['message'] }}</p>
+                </div>
+            {% else %}
+                <div class="text-center py-5">
+                    <span style="font-size: 2.5rem; color: #cbd5e1;">📭</span>
+                    <p class="text-muted mt-3">Inbox is zero. You are all caught up.</p>
+                </div>
+            {% endfor %}
+        </div>
+        
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,34 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="row justify-content-center align-items-center" style="min-height: 70vh;">
+    <div class="col-md-5 fade-in-up">
+        <div class="luxe-card p-5 border-top" style="border-top: 4px solid var(--onyx) !important;">
+            <div class="text-center mb-5">
+                <h2 class="fw-bold mb-1">LUXE<span>.</span></h2>
+                <p class="text-muted text-uppercase small" style="letter-spacing: 2px;">Owner Portal</p>
+            </div>
+            
+            {% with messages = get_flashed_messages() %}
+              {% if messages %}
+                <div class="alert p-3 text-center fw-bold rounded-3 shadow-sm mb-4" style="background-color: #fef2f2; border-color: #fecaca; color: #991b1b;">
+                  {{ messages[0] }}
+                </div>
+              {% endif %}
+            {% endwith %}
+
+            <form method="post">
+                <div class="mb-4">
+                    <label class="form-label">Access ID</label>
+                    <input type="text" class="form-control" name="username" required>
+                </div>
+                <div class="mb-5">
+                    <label class="form-label">Passcode</label>
+                    <input type="password" class="form-control" name="password" required>
+                </div>
+                <button type="submit" class="btn-outline-onyx w-100 py-3" style="background-color: var(--onyx); color: white;">Authenticate</button>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

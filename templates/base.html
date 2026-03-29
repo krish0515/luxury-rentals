@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Luxuary Rentals | Exclusive Properties</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root { --onyx: #0f172a; --gold: #d4af37; --pearl: #f8fafc; --surface: #ffffff; --text-main: #334155; }
+        body { font-family: 'Poppins', sans-serif; background-color: var(--pearl); color: var(--text-main); -webkit-font-smoothing: antialiased; }
+        h1, h2, h3, h4, h5, .navbar-brand { font-family: 'Playfair Display', serif; color: var(--onyx); }
+        /* Glassmorphism Navbar */
+        .navbar-glass {
+            background: rgba(255, 255, 255, 0.98) !important; /* Increased to 98% solid */
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+            padding: 18px 0;
+            transition: all 0.3s ease;
+            z-index: 1050; /* CRITICAL: Forces navbar to stay above all images and cards! */
+        }
+        .navbar-brand { font-weight: 700; letter-spacing: 2px; font-size: 1.75rem; color: var(--onyx) !important; }
+        .navbar-brand span { color: var(--gold); }
+        .nav-link { font-weight: 500; font-size: 0.95rem; color: var(--onyx) !important; text-transform: uppercase; letter-spacing: 1px; transition: color 0.3s; }
+        .nav-link:hover { color: var(--gold) !important; }
+        .btn-gold { background-color: var(--gold); border: none; color: #fff; font-weight: 500; letter-spacing: 1px; text-transform: uppercase; padding: 12px 28px; border-radius: 4px; box-shadow: 0 10px 20px rgba(212, 175, 55, 0.2); transition: all 0.4s; }
+        .btn-gold:hover { background-color: var(--onyx); color: var(--gold); transform: translateY(-3px); }
+        .btn-outline-onyx { border: 1px solid var(--gold); color: var(--onyx); font-weight: 500; text-transform: uppercase; letter-spacing: 1px; padding: 10px 24px; border-radius: 4px; transition: all 0.3s; text-decoration: none;}
+        .btn-outline-onyx:hover { background-color: var(--gold); color: #fff; }
+        .luxe-card { background: var(--surface); border: none; border-radius: 16px; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.04); transition: all 0.5s; }
+        .luxe-card:hover { transform: translateY(-10px); box-shadow: 0 20px 40px rgba(0,0,0,0.08); }
+        .luxe-card img { transition: transform 0.7s ease; }
+        .luxe-card:hover img { transform: scale(1.05); }
+        .form-control { border: 1px solid #e2e8f0; border-radius: 8px; padding: 14px 20px; font-size: 0.95rem; background-color: #fcfcfd; }
+        .form-control:focus { border-color: var(--gold); box-shadow: 0 0 0 4px rgba(212, 175, 55, 0.1); background-color: #fff; }
+        .form-label { font-weight: 600; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 1.5px; color: #64748b; margin-bottom: 8px; }
+        .fade-in-up { animation: fadeInUp 0.8s ease forwards; opacity: 0; transform: translateY(20px); }
+        @keyframes fadeInUp { to { opacity: 1; transform: translateY(0); } }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-glass sticky-top">
+        <div class="container-fluid px-4 ">
+            <a class="navbar-brand" href="{{ url_for('index') }}">Luxuary Rentals<span>.</span></a>
+            <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-center">
+                    <li class="nav-item me-3"><a class="nav-link" href="{{ url_for('index') }}">Home</a></li>
+                    <li class="nav-item me-3"><a class="nav-link" href="{{ url_for('contact') }}">Contact Us</a></li>
+                    <li class="nav-item me-4"><a class="btn-outline-onyx" href="{{ url_for('add_property') }}">List Property</a></li>
+                    {% if session.get('logged_in') %}
+                        <li class="nav-item border-start ps-4">
+                            <a class="nav-link d-flex flex-column align-items-center py-0" style="color: var(--gold) !important; line-height: 1.2;" href="{{ url_for('admin_dashboard') }}">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="currentColor" class="mb-1" viewBox="0 0 16 16"><path d="M2 2a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V2zm10-1H4a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1h8a1 1 0 0 极客时间
+                                <span style="font-size: 0.75rem;">Dashboard</span>
+                            </a>
+                        </li>
+                        <li class="nav-item ms-3"><a class="nav-link text-danger" href="{{ url_for('logout') }}">Logout</a></li>
+                    {% else %}
+                        <li class="nav-item border-start ps-4">
+                            <a class="nav-link d-flex flex-column align-items-center py-0" style="color: #050801 !important; line-height: 1.2;" href="{{ url_for('login') }}">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" class="mb-1" viewBox="0 0 16 16"><path d="M11 6a3 3 0 1 1-6 0 3 3 0 0 1 6 0z"/><path fill-rule="evenodd" d="M0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8zm8-7a7 7 0 0 0-5.468 11.37C3.242 11.226 4.805 10 8 10s4.757 1.225 5.468 2.37A7 7 0 0 0 8 1z"/></svg>
+                                <span style="font-size: 0.7rem; letter-spacing: 0.5px;">Admin Login</span>
+                            </a>
+                        </li>
+                    {% endif %}
+                </ul>
+            </div>
+        </div>
+    </nav>
+    <div class="container pb-5 pt-4">{% block content %} {% endblock %}</div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
